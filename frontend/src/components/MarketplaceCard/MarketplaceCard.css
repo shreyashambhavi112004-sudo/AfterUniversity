@@ -1,0 +1,131 @@
+.marketplace-page {
+  min-height: 100vh;
+  padding: 50px 24px;
+  background: #ffffff;
+}
+
+/* Page heading */
+.marketplace-heading {
+  max-width: 1110px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.marketplace-eyebrow {
+  margin-bottom: 12px;
+  color: #55b538;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+}
+
+.marketplace-heading h1 {
+  margin: 0;
+  color: #3d9f2f;
+  font-size: 48px;
+  font-weight: 400;
+}
+
+.marketplace-heading p {
+  margin-top: 15px;
+  color: #666666;
+  font-size: 18px;
+}
+
+/* Search and category filter */
+.marketplace-toolbar {
+  display: flex;
+  gap: 16px;
+
+  max-width: 1110px;
+  margin: 45px auto 35px;
+}
+
+.marketplace-toolbar input,
+.marketplace-toolbar select {
+  box-sizing: border-box;
+  padding: 14px 16px;
+
+  border: 1px solid #dddddd;
+  border-radius: 6px;
+
+  background: white;
+  color: #333333;
+  font-family: inherit;
+  font-size: 16px;
+}
+
+.marketplace-toolbar input {
+  flex: 1;
+}
+
+.marketplace-toolbar select {
+  min-width: 220px;
+  cursor: pointer;
+}
+
+.marketplace-toolbar input:focus,
+.marketplace-toolbar select:focus {
+  outline: none;
+  border-color: #55b538;
+  box-shadow: 0 0 0 2px rgba(85, 181, 56, 0.15);
+}
+
+/* Product cards grid */
+.marketplace-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 25px;
+
+  max-width: 1110px;
+  margin: 0 auto;
+}
+
+/* Empty state */
+.marketplace-grid > p {
+  grid-column: 1 / -1;
+  padding: 50px 20px;
+  color: #777777;
+  text-align: center;
+  font-size: 18px;
+}
+
+/* Tablet */
+@media (max-width: 900px) {
+  .marketplace-heading h1 {
+    font-size: 40px;
+  }
+
+  .marketplace-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+  .marketplace-page {
+    padding: 35px 18px;
+  }
+
+  .marketplace-heading h1 {
+    font-size: 34px;
+  }
+
+  .marketplace-heading p {
+    font-size: 16px;
+  }
+
+  .marketplace-toolbar {
+    flex-direction: column;
+    margin-top: 30px;
+  }
+
+  .marketplace-toolbar select {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .marketplace-grid {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,22 @@
+.employer-dashboard {
+  min-height: 100vh;
+  background-color: var(--color-background);
+  color: var(--color-text);
+  padding: 4rem 1.5rem;
+}
+
+.employer-dashboard__header {
+  max-width: 48rem;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.employer-dashboard__title {
+  margin: 0 0 0.5rem;
+  font-size: 2rem;
+}
+
+.employer-dashboard__welcome {
+  margin: 0;
+  color: var(--color-text-muted);
+}

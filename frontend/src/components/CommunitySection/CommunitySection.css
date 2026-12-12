@@ -1,0 +1,32 @@
+
+.community-section {
+  background-color: #ffffff;
+  text-align: center;
+  padding: 80px 24px 65px;
+}
+
+.community-section h2 {
+  font-size: 52px;
+  line-height: 1.2;
+  color: #111a33;
+  font-weight: 700;
+  margin: 0 auto 28px;
+}
+
+.community-section p {
+  font-size: 20px;
+  line-height: 1.6;
+  color: #374151;
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+@media (max-width: 768px) {
+  .community-section h2 {
+    font-size: 36px;
+  }
+
+  .community-section p {
+    font-size: 18px;
+  }
+}

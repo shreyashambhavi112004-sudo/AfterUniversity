@@ -1,0 +1,52 @@
+
+.explore-section {
+  background-color: #ffffff;
+  text-align: center;
+  padding: 100px 24px 120px;
+}
+
+.explore-section h2 {
+  font-size: 52px;
+  line-height: 1.2;
+  color: #111a33;
+  font-weight: 700;
+  max-width: 700px;
+  margin: 0 auto 28px;
+}
+
+.explore-section p {
+  font-size: 20px;
+  line-height: 1.6;
+  color: #374151;
+  max-width: 700px;
+  margin: 0 auto 55px;
+}
+
+.explore-button {
+  background-color: #4caf35;
+  color: white;
+  border: 1px solid #222;
+  border-radius: 6px;
+  padding: 18px 42px;
+  font-size: 16px;
+  letter-spacing: 1px;
+  cursor: pointer;
+}
+
+.explore-button:hover {
+  background-color: #3b922b;
+}
+
+@media (max-width: 768px) {
+  .explore-section {
+    padding: 70px 20px;
+  }
+
+  .explore-section h2 {
+    font-size: 36px;
+  }
+
+  .explore-section p {
+    font-size: 18px;
+  }
+}

@@ -1,0 +1,105 @@
+.marketplace-page {
+  min-height: 100vh;
+  padding: 60px 24px 80px;
+  background-color: #f7faf8;
+  color: #18352a;
+}
+
+.marketplace-hero {
+  max-width: 1110px;
+  margin: 0 auto 50px;
+  text-align: center;
+}
+
+.marketplace-subtitle {
+  margin-bottom: 12px;
+  color: #4caf50;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.marketplace-hero h1 {
+  margin: 0;
+  font-size: 48px;
+  font-weight: 800;
+  line-height: 1.1;
+}
+
+.marketplace-description {
+  max-width: 600px;
+  margin: 18px auto 0;
+  color: #6c7b73;
+  font-size: 17px;
+  line-height: 1.6;
+}
+
+.marketplace-content {
+  max-width: 1110px;
+  margin: 0 auto;
+}
+
+.marketplace-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 28px;
+}
+
+.marketplace-header h2 {
+  margin: 0;
+  font-size: 28px;
+  font-weight: 750;
+}
+
+.sell-button {
+  border: none;
+  border-radius: 8px;
+  padding: 13px 22px;
+  background-color: #2f8f46;
+  color: white;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.sell-button:hover {
+  background-color: #247438;
+}
+
+.marketplace-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+@media (max-width: 900px) {
+  .marketplace-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .marketplace-page {
+    padding: 40px 18px 60px;
+  }
+
+  .marketplace-hero h1 {
+    font-size: 36px;
+  }
+
+  .marketplace-description {
+    font-size: 15px;
+  }
+
+  .marketplace-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .marketplace-grid {
+    grid-template-columns: 1fr;
+  }
+}

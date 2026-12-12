@@ -1,0 +1,60 @@
+.protected-route {
+  --protected-bg: #f7f7f2;
+  --protected-surface: #ffffff;
+  --protected-border: #e4e4dc;
+  --protected-ink: #18251f;
+  --protected-muted: #557462;
+  --protected-brand: #244c3a;
+
+  display: grid;
+  place-items: center;
+  min-height: 60vh;
+  padding: 48px 24px;
+  background: var(--protected-bg);
+}
+
+.protected-route__panel {
+  max-width: 440px;
+  padding: 36px 32px;
+  text-align: center;
+  background: var(--protected-surface);
+  border: 1px solid var(--protected-border);
+  border-radius: 14px;
+}
+
+.protected-route__eyebrow {
+  margin: 0 0 12px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: var(--protected-muted);
+}
+
+.protected-route__title {
+  margin: 0 0 12px;
+  font-size: 24px;
+  line-height: 1.25;
+  color: var(--protected-ink);
+}
+
+.protected-route__text {
+  margin: 0 0 24px;
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--protected-muted);
+}
+
+.protected-route__link {
+  display: inline-block;
+  padding: 11px 22px;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  color: #ffffff;
+  background: var(--protected-brand);
+  border-radius: 9px;
+}
+
+.protected-route__link:hover {
+  background: var(--protected-ink);
+}

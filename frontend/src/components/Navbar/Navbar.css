@@ -1,0 +1,260 @@
+
+.navbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  background-color: white;
+
+  max-width: 1110px;
+  margin: 12px auto;
+  padding: 14px 18px;
+
+  border-radius: 10px;
+
+  position: relative;
+  box-sizing: border-box;
+}
+
+/* =========================
+   Logo
+========================= */
+
+.logo-container {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  text-decoration: none;
+}
+
+.logo-icon {
+  width: 36px;
+  height: 36px;
+
+  background-color: #064b32;
+  color: white;
+
+  border-radius: 8px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  font-weight: bold;
+}
+
+.logo-text {
+  color: #064b32;
+  font-size: 20px;
+  margin: 0;
+}
+
+/* =========================
+   Navigation
+========================= */
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+}
+
+.nav-links a {
+  color: #557462;
+  text-decoration: none;
+  font-size: 15px;
+}
+
+.nav-links a:hover {
+  color: #064b32;
+}
+
+/* =========================
+   Marketplace Dropdown
+========================= */
+
+.marketplace-menu {
+  position: relative;
+}
+
+.marketplace-button {
+  background: none;
+  border: none;
+
+  color: #557462;
+  font-size: 15px;
+
+  padding: 0;
+  cursor: pointer;
+
+  font-family: inherit;
+}
+
+.marketplace-button:hover {
+  color: #064b32;
+}
+
+.marketplace-dropdown {
+  position: absolute;
+
+  top: calc(100% + 12px);
+  left: 50%;
+
+  transform: translateX(-50%);
+
+  min-width: 180px;
+
+  background-color: white;
+
+  border-radius: 10px;
+
+  padding: 8px 0;
+
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.12);
+
+  z-index: 100;
+}
+
+.marketplace-dropdown a {
+  display: block;
+
+  padding: 10px 16px;
+
+  color: #557462;
+
+  text-decoration: none;
+
+  font-size: 14px;
+}
+
+.marketplace-dropdown a:hover {
+  background-color: #f1f7f3;
+  color: #064b32;
+}
+
+/* =========================
+   Hamburger
+========================= */
+
+.hamburger {
+  display: none;
+
+  background: none;
+  border: none;
+
+  font-size: 28px;
+
+  cursor: pointer;
+
+  color: #064b32;
+}
+
+/* =========================
+   Mobile
+========================= */
+
+@media (max-width: 768px) {
+  .navbar {
+    margin: 12px;
+    padding: 12px 16px;
+  }
+
+  .logo-text {
+    font-size: 17px;
+  }
+
+  .hamburger {
+    display: block;
+  }
+
+  .nav-links {
+    display: none;
+
+    position: absolute;
+
+    top: 100%;
+    left: 0;
+    right: 0;
+
+    flex-direction: column;
+    align-items: stretch;
+
+    gap: 0;
+
+    background-color: white;
+
+    margin-top: 8px;
+    padding: 10px 0;
+
+    border-radius: 10px;
+
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+
+    z-index: 100;
+  }
+
+  .nav-links.open {
+    display: flex;
+  }
+
+  .nav-links a {
+    padding: 12px 20px;
+  }
+
+  .nav-links a:hover {
+    background-color: #f1f7f3;
+  }
+
+  /* Marketplace on mobile */
+
+  .marketplace-menu {
+    width: 100%;
+  }
+
+  .marketplace-button {
+    width: 100%;
+
+    text-align: left;
+
+    padding: 12px 20px;
+
+    font-size: 15px;
+  }
+
+  .marketplace-button:hover {
+    background-color: #f1f7f3;
+  }
+
+  .marketplace-dropdown {
+    position: static;
+
+    transform: none;
+
+    width: 100%;
+
+    min-width: 0;
+
+    box-shadow: none;
+
+    border-radius: 0;
+
+    padding: 0;
+  }
+
+  .marketplace-dropdown a {
+    padding: 10px 35px;
+    font-size: 14px;
+  }
+}
+
+/* =========================
+   Desktop
+========================= */
+
+@media (min-width: 769px) {
+  .nav-links {
+    display: flex;
+  }
+}
+
