@@ -1,55 +1,80 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, type FormEvent } from "react";
+import { Link } from "react-router-dom";
 import MarketplaceCard from "../components/MarketplaceCard/MarketplaceCard";
+import { apiFetch, ApiError } from "../api/client";
+import type { MarketplaceListResponse, MarketplaceItem } from "../api/types";
 import "./Marketplace.css";
 
-interface MarketplaceItem {
-  _id: string;
-  title: string;
-  description: string;
-  price: number;
-  category: string;
-  condition: string;
-  images: string[];
-  location: string;
-  isSold: boolean;
-}
+const CATEGORIES = [
+  "Electronics",
+  "Books",
+  "Furniture",
+  "Clothing",
+];
 
 const MarketplacePage = () => {
   const [items, setItems] = useState<MarketplaceItem[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
+  const [searchQuery, setSearchQuery] = useState("");
+  const [selectedCategory, setSelectedCategory] = useState("");
+  const [pendingSearch, setPendingSearch] = useState("");
+
+  const fetchItems = async (search?: string, location?: string) => {
+    setLoading(true);
+    setError("");
+    try {
+      const params = new URLSearchParams();
+      if (search) params.set("q", search);
+      if (location) params.set("location", location);
+      const query = params.toString();
+      const data = await apiFetch<MarketplaceListResponse>(
+        `/marketplace/search${query ? `?${query}` : ""}`
+      );
+      setItems(data.items);
+    } catch (err: unknown) {
+      setError(err instanceof ApiError ? err.message : "Unable to load marketplace items");
+      setItems([]);
+    } finally {
+      setLoading(false);
+    }
+  };
 
   useEffect(() => {
-    const fetchItems = async () => {
-      try {
-        const response = await fetch(
-          "http://localhost:5000/api/marketplace"
-        );
-
-        if (!response.ok) {
-          throw new Error("Failed to fetch marketplace items");
-        }
-
-        const data = await response.json();
-
-        setItems(data.items);
-      } catch (error) {
-        console.error(error);
-        setError("Unable to load marketplace items");
-      } finally {
-        setLoading(false);
-      }
-    };
-
     fetchItems();
   }, []);
 
-  if (loading) {
-    return <p>Loading marketplace...</p>;
+  const handleSearch = (e: FormEvent) => {
+    e.preventDefault();
+    setPendingSearch(searchQuery);
+    fetchItems(searchQuery || undefined);
+  };
+
+  const handleCategoryChange = (category: string) => {
+    setSelectedCategory(category);
+    // Filter by category on the client (per the task)
+    if (category) {
+      setItems(items.filter((item) => item.category === category));
+    } else {
+      // Reset to full list; re-fetch to be safe
+      fetchItems(pendingSearch || undefined);
+    }
+  };
+
+  if (loading && items.length === 0) {
+    return (
+      <main className="marketplace-page">
+        <p className="marketplace-loading">Loading marketplace...</p>
+      </main>
+    );
   }
 
-  if (error) {
-    return <p>{error}</p>;
+  if (error && items.length === 0 && !loading) {
+    return (
+      <main className="marketplace-page">
+        <p className="marketplace-error">{error}</p>
+      </main>
+    );
   }
 
   return (
@@ -67,29 +92,41 @@ const MarketplacePage = () => {
       </section>
 
       <section className="marketplace-toolbar">
-        <input
-          type="text"
-          placeholder="Search items..."
-        />
+        <form onSubmit={handleSearch} className="search-form">
+          <input
+            type="text"
+            placeholder="Search items..."
+            value={searchQuery}
+            onChange={(e) => setSearchQuery(e.target.value)}
+            className="search-input"
+          />
+          <button type="submit" className="search-button">
+            Search
+          </button>
+        </form>
 
-        <select defaultValue="">
+        <select
+          value={selectedCategory}
+          onChange={(e) => handleCategoryChange(e.target.value)}
+          className="category-select"
+        >
           <option value="">All categories</option>
-          <option value="Electronics">Electronics</option>
-          <option value="Books">Books</option>
-          <option value="Furniture">Furniture</option>
-          <option value="Clothing">Clothing</option>
+          {CATEGORIES.map((cat) => (
+            <option key={cat} value={cat}>
+              {cat}
+            </option>
+          ))}
         </select>
       </section>
 
       <section className="marketplace-grid">
-        {items.length === 0 ? (
+        {items.length === 0 && !loading ? (
           <p>No items available yet.</p>
         ) : (
           items.map((item) => (
-            <MarketplaceCard
-              key={item._id}
-              item={item}
-            />
+            <Link to={`/marketplace/item/${item._id}`} key={item._id} className="item-link">
+              <MarketplaceCard item={item} />
+            </Link>
           ))
         )}
       </section>

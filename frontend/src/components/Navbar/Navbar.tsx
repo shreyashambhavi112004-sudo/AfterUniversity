@@ -1,14 +1,23 @@
 import { useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
+import { useAuth } from "../../context/AuthContext";
 import "./Navbar.css";
 
 function Navbar() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [marketplaceOpen, setMarketplaceOpen] = useState(false);
+  const { user, logout } = useAuth();
+  const navigate = useNavigate();
 
   const closeMenu = () => {
     setIsMenuOpen(false);
     setMarketplaceOpen(false);
+  };
+
+  const handleLogout = () => {
+    logout();
+    closeMenu();
+    navigate("/login", { replace: true });
   };
 
   return (
@@ -79,9 +88,25 @@ function Navbar() {
           Blogs
         </Link>
 
-        <Link to="/login" onClick={closeMenu}>
-          Login
-        </Link>
+        {user ? (
+          <>
+            <Link to="/profile" onClick={closeMenu}>
+              Profile
+            </Link>
+            <button className="nav-auth-button" onClick={handleLogout} type="button">
+              Log out
+            </button>
+          </>
+        ) : (
+          <>
+            <Link to="/login" onClick={closeMenu}>
+              Login
+            </Link>
+            <Link to="/register" onClick={closeMenu} className="nav-register-link">
+              Register
+            </Link>
+          </>
+        )}
       </div>
     </nav>
   );

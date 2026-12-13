@@ -2,7 +2,7 @@
 import { useState, type FormEvent } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { useAuth, dashboardPathFor } from "../../context/AuthContext";
-import "./login.css";
+import "./LoginPage.css";
 
 function LoginPage() {
   const navigate = useNavigate();
@@ -44,6 +44,9 @@ function LoginPage() {
         setError(
           "Please verify both your university and personal email addresses before logging in."
         );
+        // Prefill the verify page with the emails from the login attempt.
+        const uni = email.trim().toLowerCase();
+        navigate(`/verify?uni=${encodeURIComponent(uni)}&personal=`, { replace: false });
       } else {
         setError(result.message || "Login failed. Please try again.");
       }
@@ -170,6 +173,10 @@ function LoginPage() {
           <p>
             New to afterUniversity?{" "}
             <Link to="/register">Create an account</Link>
+          </p>
+
+          <p>
+            <Link to="/forgot-password">Forgot your password?</Link>
           </p>
         </footer>
       </section>

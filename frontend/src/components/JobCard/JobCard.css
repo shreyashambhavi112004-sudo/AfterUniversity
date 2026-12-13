@@ -1,0 +1,106 @@
+.job-card {
+  border: 1px solid #e2e2e2;
+  border-radius: 10px;
+  padding: 18px 20px;
+  background: #ffffff;
+  transition: box-shadow 0.15s;
+}
+
+.job-card:hover {
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
+}
+
+.job-card-header {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+
+.job-card-type {
+  font-size: 12px;
+  font-weight: 600;
+  color: #3d9f2f;
+  background: #e8f5e0;
+  padding: 3px 8px;
+  border-radius: 4px;
+  text-transform: capitalize;
+}
+
+.job-card-sponsorship {
+  font-size: 12px;
+  font-weight: 600;
+  color: #b8860b;
+  background: #fdf3d7;
+  padding: 3px 8px;
+  border-radius: 4px;
+}
+
+.job-card-title-link {
+  text-decoration: none;
+}
+
+.job-card-title {
+  margin: 0 0 6px;
+  font-size: 18px;
+  color: #111111;
+}
+
+.job-card-company {
+  margin: 0 0 4px;
+  font-size: 14px;
+  color: #333333;
+}
+
+.job-card-location {
+  margin: 0 0 10px;
+  font-size: 13px;
+  color: #777777;
+}
+
+.job-card-salary {
+  margin: 0 0 10px;
+  font-size: 15px;
+  font-weight: 600;
+  color: #111111;
+}
+
+.job-card-description {
+  margin: 0 0 10px;
+  font-size: 14px;
+  color: #555555;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.job-card-skills {
+  margin: 0 0 10px;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.job-card-skills li {
+  font-size: 12px;
+  background: #f0f4f8;
+  color: #333333;
+  padding: 3px 8px;
+  border-radius: 4px;
+}
+
+.job-card-footer {
+  border-top: 1px solid #eeeeee;
+  padding-top: 8px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.job-card-source {
+  font-size: 12px;
+  color: #999999;
+}

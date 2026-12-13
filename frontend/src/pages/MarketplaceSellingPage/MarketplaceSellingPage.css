@@ -1,0 +1,216 @@
+.marketplace-page {
+  min-height: 100vh;
+  padding: 40px 24px;
+  background: #f7f9fc;
+}
+
+.marketplace-heading {
+  max-width: 720px;
+  margin: 0 auto 24px;
+  text-align: center;
+}
+
+.marketplace-eyebrow {
+  margin-bottom: 12px;
+  color: #55b538;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+}
+
+.marketplace-heading h1 {
+  margin: 0;
+  color: #3d9f2f;
+  font-size: 36px;
+}
+
+.marketplace-heading p {
+  margin-top: 12px;
+  color: #666666;
+  font-size: 16px;
+}
+
+.login-link {
+  color: #3d9f2f;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.create-listing-card {
+  max-width: 720px;
+  margin: 0 auto;
+  background: #ffffff;
+  border-radius: 12px;
+  padding: 32px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+}
+
+.listing-error {
+  background: #fdecec;
+  color: #a11;
+  padding: 12px 14px;
+  border-radius: 6px;
+  font-size: 14px;
+  margin-bottom: 16px;
+}
+
+.listing-success {
+  background: #e8f5e0;
+  color: #2c6e1a;
+  padding: 12px 14px;
+  border-radius: 6px;
+  font-size: 14px;
+  margin-bottom: 16px;
+}
+
+.listing-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.form-group label {
+  font-size: 14px;
+  font-weight: 600;
+  color: #333333;
+}
+
+.form-group input,
+.form-group textarea,
+.form-group select {
+  padding: 12px 14px;
+  border: 1px solid #dddddd;
+  border-radius: 6px;
+  font-size: 15px;
+  font-family: inherit;
+  color: #222222;
+  background: #ffffff;
+}
+
+.form-group input:disabled,
+.form-group textarea:disabled,
+.form-group select:disabled {
+  background: #f0f0f0;
+  cursor: not-allowed;
+}
+
+.form-hint {
+  font-size: 13px;
+  color: #777777;
+  margin: 0;
+}
+
+.image-row {
+  display: flex;
+  gap: 8px;
+}
+
+.image-row input {
+  flex: 1;
+  padding: 11px 13px;
+  border: 1px solid #dddddd;
+  border-radius: 6px;
+  font-size: 14px;
+}
+
+.remove-image-btn {
+  background: transparent;
+  border: none;
+  color: #a11;
+  font-size: 16px;
+  cursor: pointer;
+  padding: 0 4px;
+}
+
+.remove-image-btn:disabled {
+  color: #cccccc;
+  cursor: not-allowed;
+}
+
+.add-image-row {
+  display: flex;
+  gap: 8px;
+}
+
+.add-image-row input {
+  flex: 1;
+  padding: 11px 13px;
+  border: 1px dashed #dddddd;
+  border-radius: 6px;
+  font-size: 14px;
+}
+
+.add-image-btn {
+  background: transparent;
+  border: 1px solid #3d9f2f;
+  color: #3d9f2f;
+  padding: 0 14px;
+  border-radius: 6px;
+  font-size: 14px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.add-image-btn:hover {
+  background: #e8f5e0;
+}
+
+.listing-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 8px;
+}
+
+.primary-btn {
+  background: #3d9f2f;
+  color: #ffffff;
+  border: none;
+  padding: 12px 20px;
+  border-radius: 6px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.primary-btn:disabled {
+  background: #8fcb73;
+  cursor: not-allowed;
+}
+
+.secondary-btn {
+  background: #ffffff;
+  border: 1px solid #dddddd;
+  color: #333333;
+  padding: 12px 20px;
+  border-radius: 6px;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.secondary-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+@media (max-width: 540px) {
+  .form-row {
+    grid-template-columns: 1fr;
+  }
+
+  .create-listing-card {
+    padding: 20px;
+  }
+}

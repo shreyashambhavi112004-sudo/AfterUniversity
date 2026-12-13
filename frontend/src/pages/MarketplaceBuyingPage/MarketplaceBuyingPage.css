@@ -1,0 +1,85 @@
+.marketplace-page {
+  min-height: 100vh;
+  padding: 40px 24px;
+  background: #f7f9fc;
+}
+
+.marketplace-heading {
+  max-width: 1110px;
+  margin: 0 auto 24px;
+  text-align: center;
+}
+
+.marketplace-eyebrow {
+  margin-bottom: 12px;
+  color: #55b538;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+}
+
+.marketplace-heading h1 {
+  margin: 0;
+  color: #3d9f2f;
+  font-size: 40px;
+}
+
+.marketplace-heading p {
+  margin-top: 12px;
+  color: #666666;
+  font-size: 16px;
+}
+
+.marketplace-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 20px;
+  max-width: 1110px;
+  margin: 0 auto;
+}
+
+.marketplace-empty {
+  grid-column: 1 / -1;
+  padding: 50px 20px;
+  color: #777777;
+  text-align: center;
+  font-size: 18px;
+}
+
+.item-link {
+  text-decoration: none;
+  color: inherit;
+}
+
+.loading-text {
+  text-align: center;
+  color: #777777;
+  padding: 60px 0;
+}
+
+.error-state {
+  max-width: 560px;
+  margin: 80px auto 0;
+  text-align: center;
+}
+
+.error-state p {
+  color: #a11;
+  margin-bottom: 12px;
+}
+
+.back-link {
+  color: #3d9f2f;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+@media (max-width: 600px) {
+  .marketplace-heading h1 {
+    font-size: 32px;
+  }
+
+  .marketplace-grid {
+    grid-template-columns: 1fr;
+  }
+}
