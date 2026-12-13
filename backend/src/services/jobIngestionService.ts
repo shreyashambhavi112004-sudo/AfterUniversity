@@ -1,4 +1,3 @@
-import mongoose from "mongoose";
 import Job from "../models/Jobs.js";
 import type { IJob } from "../models/Jobs.js";
 
@@ -58,7 +57,13 @@ export interface IImportJob {
 /**
  * Import a single job - returns true if imported, false if duplicate
  */
-export const importJob = async (jobData: IImportJob): Promise<{
+const escapeRegex = (value: string): string =>
+  value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+
+export const importJob = async (
+  jobData: IImportJob,
+  adminUserId: string
+): Promise<{
   success: boolean;
   job?: any;
   isDuplicate: boolean;
@@ -83,8 +88,8 @@ export const importJob = async (jobData: IImportJob): Promise<{
 
     // Check database for existing job with same title + company + URL
     const existingJob = await Job.findOne({
-      title: new RegExp(jobData.title.trim(), "i"),
-      company: new RegExp(jobData.company.trim(), "i"),
+      title: new RegExp(`^${escapeRegex(jobData.title.trim())}$`, "i"),
+      company: new RegExp(`^${escapeRegex(jobData.company.trim())}$`, "i"),
       ...(jobData.externalUrl && { externalUrl: jobData.externalUrl }),
     }).lean();
 
@@ -107,6 +112,7 @@ export const importJob = async (jobData: IImportJob): Promise<{
 
     const job = await Job.create({
       ...normalized,
+      createdBy: adminUserId, // Job model requires createdBy
       employerStatus: "approved", // Admin-created/scraped jobs auto-approved
       moderationStatus: "approved",
     });
@@ -169,11 +175,17 @@ export const placeholderScraper = (): IImportJob[] => {
  */
 export const triggerImport = async (req: any, res: any): Promise<void> => {
   try {
+    const adminUserId: string | undefined = req.auth?.userId;
+    if (!adminUserId) {
+      res.status(401).json({ message: "Authentication required" });
+      return;
+    }
+
     const jobs = placeholderScraper();
     const results = [];
 
     for (const jobData of jobs) {
-      const result = await importJob(jobData);
+      const result = await importJob(jobData, adminUserId);
       results.push(result);
     }
 
@@ -191,9 +203,3 @@ export const triggerImport = async (req: any, res: any): Promise<void> => {
     });
   }
 };
-
-// Export the express router for the admin import endpoint
-const importRouter = require("express").Router();
-importRouter.post("/trigger", triggerImport);
-
-export default importRouter;

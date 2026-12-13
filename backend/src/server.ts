@@ -4,6 +4,7 @@ import mongoose from "mongoose";
 import dotenv from "dotenv";import authRoutes from "./routes/authRoutes.js";
 import jobRoutes from "./routes/jobRoutes.js";
 import jobImportRoutes from "./routes/jobImportRoutes.js";
+import marketplaceRoutes from "./routes/marketplaceRoutes.js";
 
 dotenv.config();
 
@@ -14,6 +15,7 @@ app.use(express.json());
 app.use("/api/auth", authRoutes);
 app.use("/api/jobs", jobRoutes);
 app.use("/api/job-import", jobImportRoutes);
+app.use("/api/marketplace", marketplaceRoutes);
 
 // Connect to MongoDB
 mongoose
